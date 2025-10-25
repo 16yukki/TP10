@@ -1,0 +1,236 @@
+ /* ============================
+       RESET & VARIABLES
+       ============================ */
+    * { box-sizing: border-box; }
+    :root{
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #1e88e5;
+      --muted: #6b7280;
+      --accent: #ffb74d;
+      --max-width: 1100px;
+      --gap: 20px;
+    }
+    body{
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      background: linear-gradient(180deg, var(--bg), #eef2f7 200%);
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.45;
+    }
+
+    /* ============================
+       CONTAINER / LAYOUT (Ejercicio 1)
+       ============================ */
+    .site {
+      max-width: var(--max-width);
+      margin: 32px auto;
+      padding: 24px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: var(--gap);
+    }
+
+    header.site-header{
+      background: var(--card);
+      padding: 18px 20px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 20px rgba(16,24,40,0.06);
+    }
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      background: linear-gradient(135deg,var(--primary), #7c4dff);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn {
+      background: var(--primary);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+    .btn.secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid rgba(30,136,229,0.15);
+    }
+
+    /* Main: contenido + sidebar */
+    main.site-main{
+      display: grid;
+      grid-template-columns: 2fr 1fr; /* Desktop: contenido principal + sidebar */
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Contenido principal (listado de ofertas) */
+    .content {
+      display: grid;
+      gap: 16px;
+    }
+    .search {
+      background: var(--card);
+      padding: 12px;
+      border-radius: 8px;
+      display:flex;
+      gap: 12px;
+      align-items: center;
+      box-shadow: 0 6px 18px rgba(16,24,40,0.04);
+    }
+    .search input{
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #e6eef8;
+      font-size: 0.95rem;
+    }
+
+    .jobs {
+      display: grid;
+      gap: 12px;
+    }
+    .job {
+      background: var(--card);
+      padding: 14px;
+      border-radius: 10px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      box-shadow: 0 6px 18px rgba(16,24,40,0.04);
+    }
+    .job .logo-sm{
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      background: linear-gradient(135deg,#ffd54f,#ff7043);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color: white;
+      font-weight:700;
+      font-size:18px;
+    }
+    .job .meta{
+      flex: 1;
+    }
+    .job h3 { margin: 0 0 6px 0; font-size: 1rem; }
+    .job p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+    /* Sidebar (filtros / destacado) */
+    aside.sidebar {
+      background: var(--card);
+      padding: 16px;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(16,24,40,0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filter-group label { display:block; margin-bottom:6px; font-weight:600; }
+    .filter-group select, .filter-group input { width:100%; padding:8px; border-radius:8px; border:1px solid #e6eef8; }
+
+    .cta {
+      background: linear-gradient(90deg,var(--accent), #ff7043);
+      color: white;
+      padding: 12px;
+      border-radius: 8px;
+      text-align:center;
+      font-weight:700;
+    }
+
+    /* Footer */
+    footer.site-footer{
+      background: transparent;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* ============================
+       IMAGENES & TIPOGRAFIA (Ejercicio 3)
+       ============================ */
+    img { max-width: 100%; height: auto; display:block; }
+    h1, h2, h3 { line-height: 1.2; }
+    /* Tipografía base (desktop) */
+    :root { --base-font: 16px; --heading-scale: 1.15; }
+    body { font-size: var(--base-font); }
+    h1 { font-size: calc(var(--base-font) * 1.5); }
+
+    /* ============================
+       MEDIA QUERIES - TABLET (Ejercicio 2)
+       max-width: 767px
+       ============================ */
+    @media (max-width: 767px){
+      .site { padding: 16px; }
+      /* cambiar layout a una columna: sidebar debajo del contenido */
+      main.site-main {
+        grid-template-columns: 1fr;
+      }
+      /* hacer la cabecera más compacta */
+      .brand h1 { font-size: 1rem; }
+      .nav-actions { gap: 8px; }
+      .job { flex-direction: row; }
+      /* ajustar tipografía */
+      :root { --base-font: 15px; }
+      body { font-size: var(--base-font); }
+    }
+
+    /* ============================
+       MEDIA QUERIES - MÓVIL PEQUEÑO (Ejercicio 2)
+       max-width: 479px
+       ============================ */
+    @media (max-width: 479px){
+      .site { padding: 12px; margin: 16px auto; }
+      header.site-header{
+        gap: 10px;
+        padding: 12px;
+      }
+      .logo { width:40px; height:40px; font-size:16px; }
+      .nav-actions { display: none; } /* simplificamos la cabecera en móviles */
+      .search { flex-direction: column; align-items: stretch; }
+      .search input{ width:100%; }
+      .job { flex-direction: column; align-items: flex-start; gap:10px; }
+      .job .logo-sm { width:48px; height:48px; }
+      .content { gap: 10px; }
+      aside.sidebar { order: 2; } /* sidebar debajo del contenido */
+      /* ajustar tamaños */
+      :root { --base-font: 14px; }
+      body { font-size: var(--base-font); }
+      h1 { font-size: calc(var(--base-font) * 1.3); }
+      .site { gap: 12px; }
+      .cta { font-size: 0.95rem; padding: 10px; }
+    }
+
+    /* small polish */
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .tag { display:inline-block; background:#eef6ff; color:var(--primary); padding:4px 8px; border-radius:999px; font-weight:600; font-size:0.82rem; margin-right:8px; }

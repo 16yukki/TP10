@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portal de Trabajos - Responsive</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+
+
+  <div class="site">
+    <!-- HEADER -->
+    <header class="site-header" role="banner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">T</div>
+        <div>
+          <h1>TrabajosApp</h1>
+          <div class="muted" style="font-size:0.85rem">Encuentra y ofrece servicios</div>
+        </div>
+      </div>
+
+      <div class="nav-actions" role="navigation" aria-label="Acciones">
+        <a class="btn secondary" href="#publicar">Publicar</a>
+        <button class="btn">Ingresar</button>
+      </div>
+    </header>
+
+    <!-- MAIN: contenido + sidebar (Ejercicio 1) -->
+    <main class="site-main" role="main">
+      <!-- CONTENIDO PRINCIPAL -->
+      <section class="content" aria-labelledby="ofertas">
+        <div class="search" aria-hidden="false">
+          <input type="search" placeholder="Buscar: p. ej. 'electricista', 'React', 'soporte'..." aria-label="Buscar ofertas" />
+          <button class="btn">Buscar</button>
+        </div>
+
+        <h2 id="ofertas" style="margin:0; color:var(--primary);">Ofertas destacadas</h2>
+
+        <div class="jobs" aria-live="polite">
+          <!-- Job 1 -->
+          <article class="job" tabindex="0">
+            <div class="logo-sm">EC</div>
+            <div class="meta">
+              <h3>Electricista residencial</h3>
+              <p class="muted">Remoto · $$ · 2-5 años · <span class="tag">Urgente</span></p>
+            </div>
+            <div style="text-align:right">
+              <div class="muted" style="font-weight:700">Hace 2 días</div>
+              <button class="btn" style="margin-top:8px">Postular</button>
+            </div>
+          </article>
+
+          <!-- Job 2 -->
+          <article class="job" tabindex="0">
+            <div class="logo-sm">WD</div>
+            <div class="meta">
+              <h3>Desarrollador/a Frontend (React)</h3>
+              <p class="muted">On-site · Senior · Full-time</p>
+            </div>
+            <div style="text-align:right">
+              <div class="muted" style="font-weight:700">Hoy</div>
+              <button class="btn" style="margin-top:8px">Postular</button>
+            </div>
+          </article>
+
+          <!-- Job 3 -->
+          <article class="job" tabindex="0">
+            <div class="logo-sm">MK</div>
+            <div class="meta">
+              <h3>Freelance: Marketing Digital</h3>
+              <p class="muted">Remoto · Part-time · Experiencia en Ads</p>
+            </div>
+            <div style="text-align:right">
+              <div class="muted" style="font-weight:700">Hace 3 días</div>
+              <button class="btn" style="margin-top:8px">Postular</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar" aria-label="Filtros y destacado">
+        <div class="filter-group">
+          <label for="categoria">Categoría</label>
+          <select id="categoria" name="categoria">
+            <option>Todos</option>
+            <option>Electricista</option>
+            <option>Desarrollo</option>
+            <option>Marketing</option>
+            <option>Servicios</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="ubicacion">Ubicación</label>
+          <input id="ubicacion" name="ubicacion" placeholder="Ciudad o 'Remoto'">
+        </div>
+
+        <div class="cta" id="publicar">
+          Publicá tu servicio<br><small style="opacity:.95">Llega a clientes ahora</small>
+        </div>
+
+        <div style="font-size:0.92rem" cl
